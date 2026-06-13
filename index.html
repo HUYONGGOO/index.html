@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeXero Ship - Crypto Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0e11;
+            color: #eaecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #181a20;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 380px;
+            width: 100%;
+            border: 1px solid #f0b90b;
+        }
+        h1 {
+            font-size: 24px;
+            color: #f0b90b;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: #848e9c;
+            margin-bottom: 25px;
+        }
+        .crypto-card {
+            background-color: #2b3139;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .name { font-weight: bold; font-size: 18px; }
+        .price { color: #0ecb81; font-weight: bold; font-size: 18px; }
+        .tag {
+            font-size: 11px;
+            background: rgba(240, 185, 11, 0.1);
+            color: #f0b90b;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>CodeXero My Ship 🚀</h1>
+    <div class="subtitle">Live Crypto Price Dashboard</div>
+    
+    <div class="crypto-card">
+        <span class="name">Bitcoin (BTC)</span>
+        <span class="price" id="btc-price">$67,420</span>
+    </div>
+    
+    <div class="crypto-card">
+        <span class="name">Ethereum (ETH)</span>
+        <span class="price" id="eth-price" style="color: #0ecb81;">$3,540</span>
+    </div>
+
+    <div class="tag">Powered by Cluster Protocol & CodeXero</div>
+</div>
+
+<script>
+    // 실시간 시세를 가져오는 가벼운 기능 추가
+    async function fetchPrices() {
+        try {
+            const res = await fetch('https://coingecko.com');
+            const data = await res.json();
+            document.getElementById('btc-price').innerText = '$' + data.bitcoin.usd.toLocaleString();
+            document.getElementById('eth-price').innerText = '$' + data.ethereum.usd.toLocaleString();
+        } catch (e) {
+            // API 제한 시 기본값 유지
+        }
+    }
+    fetchPrices();
+    setInterval(fetchPrices, 30000);
+</script>
+
+</body>
+</html>
